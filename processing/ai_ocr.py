@@ -24,14 +24,10 @@ PROMPT = (
 
 # Defaults are editable via AI_MODEL; model names change over time.
 DEFAULT_MODELS = {
-    "gemini": "gemini-2.5-flash",
-    "openai": "gpt-4o-mini",
-    "anthropic": "claude-sonnet-5-5",
+    "gemini": "gemini-3.8-flash",
 }
 DEFAULT_URLS = {
     "gemini": "https://generativelanguage.googleapis.com/v1beta",
-    "openai": "https://api.openai.com/v1",
-    "anthropic": "https://api.anthropic.com/v1",
 }
 
 
