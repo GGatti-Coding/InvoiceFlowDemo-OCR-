@@ -52,7 +52,12 @@ def process_payload(payload, output_dir=None, attachments=None):
     with open(json_path, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=2, ensure_ascii=False)
     build_pdf(payload, pdf_path)
-    return {"json": json_path, "pdf": pdf_path}
+    summary = [
+        {"filename": a["filename"], "ocr_status": a["ocr_status"], "ocr_engine": a["ocr_engine"],
+         "chars": len(a["ocr_text"])}
+        for a in payload["attachments"] if "ocr_engine" in a
+    ]
+    return {"json": json_path, "pdf": pdf_path, "attachments": summary}
 
 
 def process_json_file(json_path, output_dir=None):

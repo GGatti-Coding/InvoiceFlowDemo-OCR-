@@ -66,11 +66,14 @@ def receive_email():
 			attachments=ocr_inputs,
 		)
 		print(f"PDF created: {result['pdf']}")
+		for item in result["attachments"]:
+			print(f"OCR {item['filename']}: status={item['ocr_status']} engine={item['ocr_engine']} chars={item['chars']}")
 
 		return jsonify({
 			"status": "success",
 			"message": "Email received",
 			"pdf": os.path.basename(result["pdf"]),
+			"attachments": result["attachments"],
 		}), 200
 
 	except Exception as e:

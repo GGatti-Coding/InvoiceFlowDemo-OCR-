@@ -30,6 +30,8 @@ DEFAULT_MODELS = {
 }
 DEFAULT_URLS = {
     "gemini": "https://generativelanguage.googleapis.com/v1beta",
+    "openai": "https://api.openai.com/v1",
+    "anthropic": "https://api.anthropic.com/v1",
 }
 
 
