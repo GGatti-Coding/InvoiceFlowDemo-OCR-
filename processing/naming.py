@@ -15,7 +15,7 @@ import re
 import unicodedata
 from email.utils import parseaddr
 
-NAME_TEMPLATE = "{date}_{sender}_{subject}"
+NAME_TEMPLATE = "{date} {sender} {subject}"
 MAX_PART_LENGTH = 50
 
 
